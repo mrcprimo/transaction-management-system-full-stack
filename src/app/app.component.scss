@@ -1,0 +1,167 @@
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+header,
+footer,
+.actions,
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+header,
+footer {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  margin-right: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+
+  .track {
+    width: 40px;
+    height: 22px;
+    padding: 3px;
+    border-radius: 11px;
+    background: var(--control-border);
+
+    &::before {
+      content: '';
+      display: block;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--surface);
+      transition: transform 0.15s;
+    }
+  }
+
+  &[aria-checked='true'] .track {
+    background: var(--primary);
+
+    &::before {
+      transform: translateX(18px);
+    }
+  }
+}
+
+.search {
+  max-width: 340px;
+  margin-top: 20px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  padding: 12px 16px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+th button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.arrow {
+  color: var(--muted);
+
+  &.active {
+    color: var(--text);
+  }
+}
+
+.amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.name {
+  min-width: 160px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.new {
+  background: var(--highlight);
+}
+
+.empty {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.status {
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+
+  &[data-status='Settled'] {
+    color: var(--success);
+    background: var(--success-bg);
+  }
+
+  &[data-status='Pending'] {
+    color: var(--warning);
+    background: var(--warning-bg);
+  }
+
+  &[data-status='Failed'] {
+    color: var(--danger);
+    background: var(--danger-bg);
+  }
+}
+
+footer {
+  margin-top: 16px;
+  font-size: 14px;
+
+  select {
+    width: auto;
+    margin-left: 6px;
+  }
+}

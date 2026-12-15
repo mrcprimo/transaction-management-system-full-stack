@@ -1,0 +1,87 @@
+dialog {
+  width: min(580px, calc(100vw - 32px));
+}
+
+.drop {
+  position: relative;
+  padding: 28px 16px;
+  border: 1px dashed var(--control-border);
+  border-radius: 8px;
+  text-align: center;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+
+  &:hover,
+  &:focus-within {
+    border-color: var(--primary);
+  }
+
+  &:focus-within {
+    outline: 2px solid var(--primary);
+  }
+
+  // Covers the box, so clicking and dropping both use the browser's own file input.
+  input {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+}
+
+.replace {
+  margin-left: 8px;
+}
+
+.replace,
+a {
+  color: var(--primary);
+}
+
+.hint {
+  margin: 8px 0 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.counts {
+  display: flex;
+  gap: 16px;
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.ready {
+  color: var(--success);
+}
+
+.invalid,
+.problem {
+  color: var(--danger);
+}
+
+.errors {
+  max-height: 220px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+tr + tr td {
+  border-top: 1px solid var(--border);
+}

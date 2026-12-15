@@ -1,0 +1,45 @@
+<dialog #dialog aria-labelledby="add-title" (close)="closed.emit()" (cancel)="onEscape($event)" (keydown.escape)="onEscape($event)">
+  <h2 id="add-title">Add transaction</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    @for (field of fields; track field.key) {
+      <div class="field">
+        <label [for]="field.key">{{ field.label }}</label>
+        @if (field.type === 'number') {
+          <input
+            type="number"
+            step="0.01"
+            min="0.01"
+            [id]="field.key"
+            [formControlName]="field.key"
+            [placeholder]="field.placeholder"
+            [attr.aria-invalid]="!!errors()[field.key]"
+            [attr.aria-describedby]="field.key + '-error'"
+            (input)="clearError(field.key)"
+          />
+        } @else {
+          <input
+            [type]="field.type"
+            [id]="field.key"
+            [formControlName]="field.key"
+            [placeholder]="field.placeholder"
+            [attr.aria-invalid]="!!errors()[field.key]"
+            [attr.aria-describedby]="field.key + '-error'"
+            [attr.inputmode]="field.key === 'accountNumber' ? 'numeric' : null"
+            autocomplete="off"
+            (beforeinput)="onBeforeInput(field.key, $event)"
+            (input)="onTextInput(field.key, $any($event.target))"
+          />
+        }
+        <p class="error" [id]="field.key + '-error'">{{ errors()[field.key] }}</p>
+      </div>
+    }
+    <div class="dialog-actions">
+      <button type="button" class="button" [disabled]="saving()" (click)="close()">Cancel</button>
+      <button type="submit" class="button primary">
+        {{ saving() ? 'Saving…' : 'Add transaction' }}
+      </button>
+    </div>
+  </form>
+  <!-- A modal <dialog> covers the page's toast, so it has its own. -->
+  <p-toast key="dialog" />
+</dialog>
