@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "api", "runtimeExecutable": "cmd", "runtimeArgs": ["/c", "C:\\Users\\admin\\Documents\\GitHub\\transaction-management-api\\mvnw.cmd", "-f", "C:\\Users\\admin\\Documents\\GitHub\\transaction-management-api\\pom.xml", "spring-boot:run"], "port": 8082 },
+    { "name": "ui", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "../transaction-management-system", "start"], "port": 4200 }
+  ]
+}
