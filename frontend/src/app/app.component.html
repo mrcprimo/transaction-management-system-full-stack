@@ -1,0 +1,120 @@
+<p-toast />
+
+<main>
+  <header>
+    <h1>Transaction Management System</h1>
+    <div class="actions">
+      <button
+        type="button"
+        class="theme-switch"
+        role="switch"
+        [attr.aria-checked]="theme() === 'dark'"
+        (click)="toggleTheme()"
+      >
+        Dark mode
+        <span class="track" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="button" (click)="openModal.set('bulk')">Bulk upload</button>
+      <button type="button" class="button primary" (click)="openModal.set('add')">Add transaction</button>
+    </div>
+  </header>
+
+  <input
+    class="search"
+    type="search"
+    aria-label="Search transactions"
+    placeholder="Search name, account, or status"
+    [value]="query()"
+    (input)="search($any($event.target).value)"
+  />
+  <br><br>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          @for (column of columns; track column.key) {
+            <th
+              scope="col"
+              [class.amount]="column.key === 'amount'"
+              [attr.aria-sort]="
+                sort().key !== column.key ? null : sort().direction === 'asc' ? 'ascending' : 'descending'
+              "
+            >
+              <button type="button" (click)="sortBy(column.key)">
+                {{ column.label }}
+                <span class="arrow" [class.active]="sort().key === column.key" aria-hidden="true">{{
+                  sort().key !== column.key ? '↕' : sort().direction === 'asc' ? '↑' : '↓'
+                }}</span>
+              </button>
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (transaction of rows(); track transaction) {
+          <tr [class.new]="lastAdded().includes(transaction)">
+            <td>{{ transaction.transactionDate }}</td>
+            <td>{{ transaction.accountNumber }}</td>
+            <td class="name">{{ transaction.accountHolderName }}</td>
+            <td class="amount">{{ transaction.amount | number: '1.2-2' }}</td>
+            <td>
+              <span class="status" [attr.data-status]="transaction.status">{{ transaction.status }}</span>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td class="empty" colspan="5">
+              @switch (loadState()) {
+                @case ('loading') {
+                  Loading transactions…
+                }
+                @case ('error') {
+                  <span role="alert">Couldn't load transactions.</span>
+                  <button type="button" class="button" (click)="loadTransactions()">Try again</button>
+                }
+                @default {
+                  {{ query().trim() ? 'No transactions match your search.' : 'Add a transaction to get started.' }}
+                }
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <span>
+      @if (results().length > 0) {
+        {{ firstIndex() + 1 }}–{{ firstIndex() + rows().length }} of {{ results().length }}
+      } @else {
+        0 transactions
+      }
+    </span>
+    <label>
+      Rows per page
+      <select (change)="setPageSize($any($event.target).value)">
+        @for (size of pageSizes; track size) {
+          <option [value]="size" [selected]="size === pageSize()">{{ size }}</option>
+        }
+      </select>
+    </label>
+    <nav aria-label="Pages">
+      <button type="button" class="button" [disabled]="page() === 1" (click)="goTo(page() - 1)">Previous</button>
+      <span>Page {{ page() }} of {{ pageCount() }}</span>
+      <button type="button" class="button" [disabled]="page() === pageCount()" (click)="goTo(page() + 1)">
+        Next
+      </button>
+    </nav>
+  </footer>
+</main>
+
+@switch (openModal()) {
+  @case ('add') {
+    <app-add-transaction (added)="showAdded([$event])" (closed)="openModal.set(null)" />
+  }
+  @case ('bulk') {
+    <app-bulk-upload (added)="showAdded($event)" (closed)="openModal.set(null)" />
+  }
+}
